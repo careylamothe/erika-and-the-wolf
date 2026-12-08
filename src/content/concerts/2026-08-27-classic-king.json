@@ -1,0 +1,32 @@
+{
+  "title": "Northwest Focus Live",
+  "date": "2026-08-27",
+  "venue": "Classical King FM 98.1 Studios",
+  "time": "7:00 PM",
+  "city": "Seattle, WA",
+  "ticketUrl": "https://classicalking.org/article/on-air-and-everywhere-weekly-update-august-24-august-30-2026",
+  "flyerImage": "/images/concerts/2026-08-27-classic-king.webp",
+  "isFeatured": true,
+  "programme": [
+    {
+      "composer": "Hedwige Chretien",
+      "title": "Wind Quintet in g minor",
+      "duration": "8'"
+    },
+    {
+      "composer": "Thomas Breadon Jr.",
+      "title": "Aesop's Fables",
+      "duration": "10'"
+    },
+    {
+      "composer": "Sergei Prokofiev",
+      "title": "Peter and the Wolf",
+      "duration": "14'"
+    },
+    {
+      "composer": "Nikolai Rimsky-Korsakov",
+      "title": "Flight of the Bumblebee",
+      "duration": "3'"
+    }
+  ]
+}

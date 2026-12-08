@@ -5,6 +5,7 @@
   "time": "10:15 AM",
   "city": "Bothell, WA",
   "ticketUrl": "https://kcls.bibliocommons.com/v2/locations?name=bothell",
+  "flyerImage": "/images/concerts/northsound_church.webp",
   "isFeatured": true,
   "programme": [
     {

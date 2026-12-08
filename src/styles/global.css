@@ -180,6 +180,36 @@
   .video-wrapper    { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; }
   .video-wrapper iframe { width: 100%; height: 100%; display: block; }
 
+  /* Featured video: narrower, centred, with breathing room */
+  .video-feature { max-width: 40rem; margin: 0 auto; padding: var(--space-6) 0 var(--space-4); }
+  .video-feature .video-caption { text-align: center; }
+
+  /* Side-by-side videos: flex-grow = aspect ratio, so both render at the same height */
+  /* max-width 54rem ≈ 40rem Chiapanecas (same size as the featured video) + gap + Short */
+  .video-row  { display: flex; gap: var(--space-4); max-width: 54rem; margin: var(--space-4) auto 0; padding: var(--space-6) 0 var(--space-4); align-items: flex-start; }
+  .video-row .video-caption { text-align: center; }
+  .video-item { margin: 0; min-width: 0; flex-basis: 0; }
+  .video-item--wide  { flex-grow: 1.7778; }  /* 16:9 */
+  .video-item--short { flex-grow: 0.5625; }  /* 9:16 */
+  .video-wrapper--short { aspect-ratio: 9 / 16; }
+
+  .track-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  .track {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-6);
+    background: var(--color-surface);
+    border-left: 4px solid var(--color-accent);
+    border-radius: var(--radius);
+  }
+  .track-meta     { display: flex; flex-direction: column; gap: var(--space-1); }
+  .track-title    { font-family: var(--font-display); font-size: 1.15rem; color: var(--color-text-heading); }
+  .track-composer { font-style: italic; color: var(--color-text-primary); }
+  .track-venue    { font-size: 0.8rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .track audio    { width: 100%; }
+
   .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3); }
   .gallery-thumb {
     padding: 0;
@@ -234,6 +264,13 @@
     .repertoire-table tr { display: block; border-bottom: 2px solid var(--color-border); padding: var(--space-4) 0; }
     .repertoire-table td { display: block; border: none; padding: var(--space-1) 0; }
     .repertoire-table td::before { content: attr(data-label); font-weight: 600; display: block; font-size: 0.75rem; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .track { grid-template-columns: 1fr; padding: var(--space-4); }
+
+    .video-row { flex-direction: column; align-items: stretch; padding: var(--space-2) 0; }
+    .video-item { flex: none; }
+    .video-feature { padding: var(--space-2) 0; }
+    .video-item--short { align-self: center; width: min(100%, 320px); }
 
     .programme li { flex-wrap: wrap; }
     .composer     { width: 100%; }

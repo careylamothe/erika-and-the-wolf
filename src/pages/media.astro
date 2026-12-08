@@ -7,6 +7,19 @@ const photos = [
   { src: "/images/gallery/edmonds-group.jpg",    alt: "Erika & the Wolf ensemble group photo, Edmonds" },
   { src: "/images/gallery/edmonds-side.jpg",     alt: "Side view of ensemble performing, Edmonds" },
   { src: "/images/gallery/edmonds-stage.jpg",    alt: "Erika & the Wolf on stage, Edmonds" },
+  { src: "/images/gallery/classic_king.jpg",    alt: "Northwest Focus Live, Seattle" },
+  { src: "/images/gallery/king_studios.jpg",    alt: "Classic King Studio, Seattle" },
+];
+
+// Audio: drop files in public/audio/ and list them here.
+// Tip: serve .m4a/.mp3 (≈10× smaller than .wav); keep the .wav masters offline.
+const NWFL = "Northwest Focus Live — Classical King FM 98.1";
+const tracks: { src: string; title: string; composer?: string; venue?: string }[] = [
+  { src: "/audio/peter-and-the-wolf.m4a",            title: "Peter and the Wolf",                    composer: "Sergei Prokofiev, arr. Cramer",               venue: NWFL },
+  { src: "/audio/flight-of-the-bumblebee.m4a",       title: "Flight of the Bumblebee",               composer: "Nikolai Rimsky-Korsakov, arr. B. Kotha",      venue: NWFL },
+  { src: "/audio/chretien-wind-quintet-allegro.m4a", title: "Wind Quintet: Allegro con moto",        composer: "Hedwige Chrétien",                            venue: NWFL },
+  { src: "/audio/aesop-tortoise-and-the-hare.m4a",   title: "Aesop's Fables: The Tortoise and the Hare", composer: "Thomas Breadon Jr.",                       venue: NWFL },
+  { src: "/audio/aesop-wolf-in-sheeps-clothing.m4a", title: "Aesop's Fables: The Wolf in Sheep's Clothing", composer: "Thomas Breadon Jr.",                    venue: NWFL },
 ];
 ---
 
@@ -18,17 +31,68 @@ const photos = [
   <!-- Video -->
   <section class="media-section" aria-labelledby="video-heading">
     <h2 id="video-heading">Video</h2>
-    <div class="video-wrapper">
-      <iframe
-        src="https://www.youtube.com/embed/xV2c60KLp1c"
-        title="Chiapanecas — Erika & the Wolf at Lake City Library"
-        frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen
-      ></iframe>
+    <figure class="video-feature">
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/4oRG5YSH0e0?si=KjHWVosqtmW03XAd"
+          title="Erika & the Wolf on Northwest Focus Live — Classical King FM 98.1"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <figcaption class="video-caption">Northwest Focus Live — Classical King FM 98.1, Seattle, WA</figcaption>
+    </figure>
+    <div class="video-row">
+      <figure class="video-item video-item--wide">
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/xV2c60KLp1c"
+            title="Chiapanecas — Erika & the Wolf at Lake City Library"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <figcaption class="video-caption">Chiapanecas — Lake City Library, Seattle, WA</figcaption>
+      </figure>
+      <figure class="video-item video-item--short">
+        <div class="video-wrapper video-wrapper--short">
+          <iframe
+            src="https://www.youtube.com/embed/Dnr0x-MhfFI"
+            title="Aqua Socks — Erika & the Wolf, Everett, WA"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <figcaption class="video-caption">Aqua Socks - Everett, WA</figcaption>
+      </figure>
     </div>
-    <p class="video-caption">Chiapanecas — Lake City Library, Seattle, WA</p>
   </section>
+
+  <!-- Audio -->
+  {tracks.length > 0 && (
+    <section class="media-section" aria-labelledby="audio-heading">
+      <h2 id="audio-heading">Audio</h2>
+      <ol class="track-list">
+        {tracks.map((t) => (
+          <li class="track">
+            <div class="track-meta">
+              <span class="track-title">{t.title}</span>
+              {t.composer && <span class="track-composer">{t.composer}</span>}
+              {t.venue && <span class="track-venue">{t.venue}</span>}
+            </div>
+            <audio controls preload="none" src={t.src}>
+              <a href={t.src}>Download {t.title}</a>
+            </audio>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
 
   <!-- Photo gallery -->
   <section class="media-section" aria-labelledby="photos-heading">
@@ -59,6 +123,11 @@ const photos = [
 </PageLayout>
 
 <script define:vars={{ photos }}>
+  // Only one audio track plays at a time
+  document.addEventListener("play", (e) => {
+    document.querySelectorAll(".track audio").forEach((a) => { if (a !== e.target) a.pause(); });
+  }, true);
+
   const lightbox  = document.getElementById("lightbox");
   const lbImg     = document.getElementById("lightbox-img");
   const lbCaption = document.getElementById("lightbox-caption");
